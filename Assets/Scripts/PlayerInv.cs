@@ -9,6 +9,8 @@ public class PlayerInv : MonoBehaviour
     public int rareCopper;
     public int maxCapacity = 20;
 
+    public int money = 0;
+
     public bool AddBlock(BlockType blockType)
     {
         if (GetTotalBlocks() >= maxCapacity)
