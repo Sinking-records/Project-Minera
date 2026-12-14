@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b84f5612d5a0b943a44385998bc49a5, type: 3}
   m_Name: CopperNormal
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  blockType: 0
+  blockType: 3
   blockName: Norman Copper
   hardness: 4
+  miningTime: 1
+  requiredTool: 0
+  requiredToolLevel: 0
   blockMaterial: {fileID: 0}

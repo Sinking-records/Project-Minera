@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b84f5612d5a0b943a44385998bc49a5, type: 3}
   m_Name: Stone
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  blockType: 0
+  blockType: 2
   blockName: Stone
   hardness: 6
+  miningTime: 1
+  requiredTool: 1
+  requiredToolLevel: 0
   blockMaterial: {fileID: 0}

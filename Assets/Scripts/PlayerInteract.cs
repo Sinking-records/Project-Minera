@@ -14,7 +14,7 @@ public class PlayerInteract : MonoBehaviour
 
     private Camera playerCamera;
     //private PlayerUi playerUi;
-    private InputManager inputManager;
+    //private InputManager inputManager;
     
 
     private Interactable _currentInteractable;
@@ -22,11 +22,10 @@ public class PlayerInteract : MonoBehaviour
     void Start()
     {
         // Haetaan kamerakomponentti PlayerLook-skriptistä, tai varmuuden vuoksi pääkamera jos se puuttuu
-        PlayerLook playerLook = GetComponent<PlayerLook>();
-        playerCamera = playerLook != null ? playerLook.cam : Camera.main;
+        playerCamera = GetComponentInChildren<Camera>();
         
-        playerUi = GetComponent<PlayerUi>();
-        inputManager = GetComponent<InputManager>();
+        //playerUi = GetComponent<PlayerUi>();
+        //inputManager = GetComponent<InputManager>();
     }
 
     void Update()
@@ -54,7 +53,7 @@ public class PlayerInteract : MonoBehaviour
                 if (interactable != _currentInteractable)
                 {
                     _currentInteractable = interactable;
-                    playerUi.UpdateText(_currentInteractable.interactionPrompt);
+                    //playerUi.UpdateText(_currentInteractable.interactionPrompt);
                 }
                 return; // Kohde löytyi ja käsiteltiin, poistutaan metodista
             }
@@ -64,7 +63,7 @@ public class PlayerInteract : MonoBehaviour
         if (_currentInteractable != null)
         {
             _currentInteractable = null;
-            playerUi.UpdateText(""); // Tyhjennetään UI-teksti vain kerran, kun katse siirtyy pois
+            //playerUi.UpdateText(""); // Tyhjennetään UI-teksti vain kerran, kun katse siirtyy pois
         }
     }
 
@@ -73,7 +72,7 @@ public class PlayerInteract : MonoBehaviour
 
         if (_currentInteractable == null) return;
 
-        if (_currentInteractable.inputType == InteractionInputType.EKey && inputManager.InteractPressed())
+        if (_currentInteractable.inputType == InteractionInputType.EKey && Input.GetKeyDown(KeyCode.E))
         {
             _currentInteractable.BaseInteract();
         } else if (_currentInteractable.inputType == InteractionInputType.LeftClick)
