@@ -22,8 +22,7 @@ public class PlayerInteract : MonoBehaviour
     void Start()
     {
         // Haetaan kamerakomponentti PlayerLook-skriptistä, tai varmuuden vuoksi pääkamera jos se puuttuu
-        PlayerLook playerLook = GetComponent<PlayerLook>();
-        playerCamera = playerLook != null ? playerLook.cam : Camera.main;
+        playerCamera = GetComponentInChildren<Camera>();
         
         playerUi = GetComponent<PlayerUi>();
         inputManager = GetComponent<InputManager>();
