@@ -15,4 +15,7 @@ MonoBehaviour:
   blockType: 4
   blockName: Rare copper
   hardness: 6
+  miningTime: 1
+  requiredTool: 1
+  requiredToolLevel: 1
   blockMaterial: {fileID: 0}

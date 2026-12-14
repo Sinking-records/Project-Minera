@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69b48a73a9243d74fa7eaaf11d680f46, type: 3}
   m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
-  toolType: 0
-  toolLevel: 1
-  miningPower: 3
+  toolName: Axe
+  toolType: 1
+  purchaseCost: 25
+  upgradeCost: 10
+  upgradeCostIncrease: 10
+  level: 1
   miningSpeed: 1

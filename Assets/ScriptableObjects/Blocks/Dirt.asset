@@ -15,4 +15,7 @@ MonoBehaviour:
   blockType: 1
   blockName: Dirt
   hardness: 1
+  miningTime: 1
+  requiredTool: 2
+  requiredToolLevel: 0
   blockMaterial: {fileID: 0}
