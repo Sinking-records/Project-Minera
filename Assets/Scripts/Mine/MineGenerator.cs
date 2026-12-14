@@ -10,15 +10,22 @@ public class MineGenerator : MonoBehaviour
     public BlockData copper;
     public BlockData rareCopper;
     [Header("Mine Size")]
-    public int width = 10;
-    public int height = 10;
-    public int depth = 4;
+    public int width = 2;
+    public int height = 2;
+    public int depth = 2;
     [Header("Mine Level")]
     public int mineLevel = 1;
     [Header("Regeneration")]
-    public float regenerationTime = 10f;
+    public float regenerationTime = 60f;
     public PlayerInv playerInventory;
     private bool regenerationStarted;
+    public int MineLevel => mineLevel;
+    public void UpgradeMineLevel()
+    {
+        mineLevel++;
+        ClearMine();
+        GenerateMine();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,17 +56,17 @@ public class MineGenerator : MonoBehaviour
     private BlockData ChooseBlock(int x, int y, int z)
     {
         float randomNumber = Random.value;
-        if (randomNumber < 0.15f)
-        {
-            return copper;
-        }
-        if (mineLevel >= 3 && randomNumber < 0.20f)
+        if (mineLevel >= 3 && randomNumber < 0.10f)
         {
             return rareCopper;
         }
-        if (mineLevel >= 2 && randomNumber < 0.60f)
+        if (mineLevel >= 2 && randomNumber < 0.40f)
         {
             return stone;
+        }
+        if (randomNumber < 0.55f)
+        {
+            return copper;
         }
         return dirt;
     }
@@ -69,7 +76,7 @@ public class MineGenerator : MonoBehaviour
 
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            DestroyImmediate(transform.GetChild(i).gameObject);
+            Destroy(transform.GetChild(i).gameObject);
         }
     }
 
@@ -102,9 +109,4 @@ public class MineGenerator : MonoBehaviour
         regenerationStarted = false;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

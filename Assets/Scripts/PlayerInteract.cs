@@ -10,13 +10,13 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private float interactionRadius = 0.2f;
 
     [Tooltip("Select which layers can be hit (set to 'Everything' or create your own 'Interactable' layer).")]
-    [SerializeField] private LayerMask interactableLayer = ~0; // ~0 tarkoittaa oletuksena 'Everything'
+    [SerializeField] private LayerMask interactableLayer = ~0; // 
 
     private Camera playerCamera;
-    private PlayerUi playerUi;
+    //private PlayerUi playerUi;
     private InputManager inputManager;
     
-    // Pidetään muistissa kohde, jota katsottiin viime framessa suorituskyvyn parantamiseksi
+
     private Interactable _currentInteractable;
 
     void Start()
@@ -70,13 +70,22 @@ public class PlayerInteract : MonoBehaviour
 
     private void HandleInteractionInput()
     {
-        // Jos emme parhaillaan katso mitään interactable-kohdetta, ei kuunnella näppäintä
+
         if (_currentInteractable == null) return;
 
-        // Kun painetaan E-näppäintä, suoritetaan kohteen toiminnallisuus
-        if (_currentInteractable != inputManager.GetKeyDown(KeyCode.E))
+        if (_currentInteractable.inputType == InteractionInputType.EKey && inputManager.InteractPressed())
         {
             _currentInteractable.BaseInteract();
+        } else if (_currentInteractable.inputType == InteractionInputType.LeftClick)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                _currentInteractable.BaseInteract();
+            }
+            if (Input.GetMouseButtonUp(0))
+            {
+                _currentInteractable.StopInteract();
+            }
         }
     }
 }
